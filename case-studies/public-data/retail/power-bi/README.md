@@ -35,6 +35,30 @@ The project includes two report pages and 25 visuals: six KPI cards on each page
 
 `build_project.py` checks every input against the published retail aggregates and `checks.json` before it writes the project: totals, invoice lines, orders, country count, month count, month-country rows, both roll-ups and the ranking figures. The visual field references are checked against the semantic model. These checks do not execute the Power Query or DAX engine. **Power BI Desktop was not available in this environment.** The report still needs a Windows Desktop open, refresh, slicer check, waterfall label check, takeaway check and screenshots of each page and Model view before claiming a Desktop-tested result. Record the Desktop version, test date, and actual versus expected values above.
 
+## Screenshots
+
+Take these on Windows after the checks above pass. Save each PNG in a `screenshots/` folder next to this README and paste the image at the spot below. Keep the file names shown.
+
+### Monthly bridge — full extract, no filters
+
+![Monthly bridge, full extract](screenshots/monthly-bridge-full.png)
+
+### Monthly bridge — month slicer = Nov 2011
+
+![Monthly bridge, Nov 2011](screenshots/monthly-bridge-nov-2011.png)
+
+### By country — full extract, no filters
+
+![By country, full extract](screenshots/by-country-full.png)
+
+### By country — country slicer = United Kingdom
+
+![By country, United Kingdom](screenshots/by-country-united-kingdom.png)
+
+### Model view — tables and no relationships
+
+![Model view](screenshots/model-view.png)
+
 ## Source and rebuilding
 
 The readable source in this repository is under `power-bi/project/`. DAX is in the measures of `RetailBridge.SemanticModel/model.bim`; the Power Query definitions are in its import partitions. The separate `measures.dax` is a readable copy of the project measures. To refresh the aggregates from the pinned UCI archive and regenerate the portable project and its ZIP from the repository root:
