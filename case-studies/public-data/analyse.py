@@ -57,6 +57,7 @@ def retail(z):
     rows=iter(wb.active.values)
     assert tuple(next(rows))==('InvoiceNo','StockCode','Description','Quantity','InvoiceDate','UnitPrice','CustomerID','Country')
     buckets=defaultdict(Counter); raw=Counter(); credits=Counter(); seen=set(); copies=0;missing=Counter();dup_adjust=Counter()
+    countries=defaultdict(Counter); month_country=defaultdict(Counter); invoice_place={}
     n=0; first=last=None
     for invoice,sku,descr,qty,dt,price,customer,country in rows:
         n+=1; inv=str(invoice); p=D(str(price)); assert int(qty)==qty
@@ -71,21 +72,50 @@ def retail(z):
         else: route='other'
         if duplicate:dup_adjust[route]+=amount
         missing['customer_id']+=customer is None; missing['description']+=descr is None
-        b=buckets[dt.strftime('%Y-%m')]
-        b[route+'_gbp']+=amount; b[route+'_lines']+=1; raw['gbp']+=amount
+        month=dt.strftime('%Y-%m')
+        place=invoice_place.setdefault(inv,(month,country))
+        assert place==(month,country), f'{inv}: invoice spans months or countries'
+        for target in (buckets[month],countries[country],month_country[month,country]):
+            target[route+'_gbp']+=amount; target[route+'_lines']+=1
+            target['invoice_lines']+=1; target['signed_total_gbp']+=amount
+        raw['gbp']+=amount
         if route=='credit': credits[inv]-=amount
     wb.close()
+    month_orders=Counter(); country_orders=Counter(); month_country_orders=Counter()
+    for month,country in invoice_place.values():
+        month_orders[month]+=1; country_orders[country]+=1; month_country_orders[month,country]+=1
     result=[]
     for month,b in sorted(buckets.items()):
         result.append(dict(month=month,**{k:b[k] for k in ['positive_lines','credit_lines','other_lines','positive_gbp','credit_gbp','other_gbp']},
             signed_total_gbp=sum(b[k+'_gbp'] for k in ['positive','credit','other'])))
     output('retail','monthly-bridge.csv',result)
+    output('retail','monthly-orders.csv',[dict(month=m,orders=month_orders[m]) for m in sorted(buckets)])
+    # Distinct InvoiceNo counts: every invoice maps to one month and one country (asserted above).
+    keys=['invoice_lines','positive_lines','credit_lines','other_lines','orders','positive_gbp','credit_gbp','other_gbp','signed_total_gbp']
+    def bridge_row(c):
+        c['signed_total_gbp']=sum(c[k+'_gbp'] for k in ['positive','credit','other'])
+        return {k:(c[k] if k.endswith('_gbp') else int(c[k])) for k in keys}
+    country_rows=[]
+    for country,c in sorted(countries.items()):
+        c['orders']=country_orders[country]
+        country_rows.append(dict(country=country,**bridge_row(c)))
+    output('retail','country-bridge.csv',country_rows)
+    country_month_rows=[]
+    for (month,country),c in sorted(month_country.items()):
+        c['orders']=month_country_orders[month,country]
+        country_month_rows.append(dict(month=month,country=country,**bridge_row(c)))
+    output('retail','monthly-country-bridge.csv',country_month_rows)
     totals={k:sum(r[k] for r in result) for k in result[0] if k!='month'}
     assert n==541909==sum(totals[k+'_lines'] for k in ['positive','credit','other'])
     assert raw['gbp']==totals['signed_total_gbp'] and sum(credits.values())==-totals['credit_gbp']
+    assert sum(month_orders.values())==len(invoice_place)==sum(country_orders.values())==sum(month_country_orders.values())
+    assert sum(r['invoice_lines'] for r in country_rows)==n
+    assert sum(r['positive_gbp'] for r in country_rows)==totals['positive_gbp']
     metrics('retail',dict(first=str(first),last=str(last),lines=n,totals=totals,missing_fields=dict(missing),
         exact_repeat_lines_after_first=copies,repeat_contributions_gbp=dict(dup_adjust),
-        credit_invoices=len(credits),largest_credit_invoice_gbp=max(credits.values()),workbook_sha256=hashlib.sha256(data).hexdigest()))
+        credit_invoices=len(credits),largest_credit_invoice_gbp=max(credits.values()),workbook_sha256=hashlib.sha256(data).hexdigest(),
+        orders=len(invoice_place),countries=len(countries),
+        top_country_by_net_sales=max(country_rows,key=lambda r:r['signed_total_gbp'])['country']))
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--cache',type=Path,required=True);args=p.parse_args()
     args.cache.mkdir(parents=True,exist_ok=True)

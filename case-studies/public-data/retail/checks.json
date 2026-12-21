@@ -1,4 +1,5 @@
 {
+  "countries": 38,
   "credit_invoices": 3836,
   "exact_repeat_lines_after_first": 5268,
   "first": "2010-12-01 08:26:00",
@@ -9,11 +10,13 @@
     "customer_id": 135080,
     "description": 1454
   },
+  "orders": 25900,
   "repeat_contributions_gbp": {
     "credit": "-2832.76",
     "other": "0",
     "positive": "24573.74"
   },
+  "top_country_by_net_sales": "United Kingdom",
   "totals": {
     "credit_gbp": "-896812.49",
     "credit_lines": 9288,

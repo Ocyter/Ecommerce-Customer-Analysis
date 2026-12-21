@@ -30,6 +30,7 @@ jobs:
           python3 case-studies/sql-data-quality/run_demo.py
           git diff --exit-code -- case-studies/sql-data-quality/outputs/
           python3 case-studies/sql-data-quality/power-bi/build_project.py
+          python3 case-studies/public-data/retail/power-bi/build_project.py
           python3 case-studies/public-data/check_outputs.py
           python3 case-studies/public-data/render.py
           git diff --exit-code -- case-studies/public-data/bikeshare/index.html case-studies/public-data/retail/index.html

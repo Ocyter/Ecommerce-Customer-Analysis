@@ -2,7 +2,7 @@
 
 | Study | Audience / decision | Source and grain |
 | --- | --- | --- |
-| [Retail invoice bridge](https://ocyter.github.io/Ecommerce-Customer-Analysis/case-studies/public-data/retail/) | Finance or commercial analyst: reconcile positive postings, credit postings and other adjustments before interpreting sales | Daqing Chen (2015), [Online Retail](https://doi.org/10.24432/C5BW33), UCI. One workbook row per invoice line, Dec 2010 to 9 Dec 2011. |
+| [Retail invoice bridge](https://ocyter.github.io/Ecommerce-Customer-Analysis/case-studies/public-data/retail/) · [Power BI dashboard](https://ocyter.github.io/Ecommerce-Customer-Analysis/case-studies/public-data/retail/power-bi/) | Finance or commercial analyst: reconcile positive postings, credit postings and other adjustments before interpreting sales | Daqing Chen (2015), [Online Retail](https://doi.org/10.24432/C5BW33), UCI. One workbook row per invoice line, Dec 2010 to 9 Dec 2011. |
 | [Bike-share demand](https://ocyter.github.io/Ecommerce-Customer-Analysis/case-studies/public-data/bikeshare/) | Operations planner: shortlist clock hours to review station availability | Hadi Fanaee-T (2013), [Bike Sharing](https://doi.org/10.24432/C5W894), UCI. Hourly and daily system counts, 2011 and 2012. |
 
 Both datasets are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The portfolio transforms the originals into aggregates, comparisons and charts. These AI-assisted demonstrations describe historical records. They do not claim commercial impact, a client relationship or improvements to either business.
@@ -15,6 +15,7 @@ With Python 3.10+ and openpyxl 3.1 installed, from the repository root:
 python case-studies/public-data/analyse.py --cache /tmp/osita-uci-cache
 python case-studies/public-data/check_outputs.py
 python case-studies/public-data/render.py
+python case-studies/public-data/retail/power-bi/build_project.py
 git diff --exit-code -- case-studies/public-data/bikeshare case-studies/public-data/retail
 ~~~
 
