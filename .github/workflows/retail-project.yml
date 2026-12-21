@@ -1,0 +1,23 @@
+name: Retail Power BI project
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python case-studies/public-data/retail/power-bi/build_project.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add case-studies/public-data/retail/power-bi/project
+          git diff --cached --quiet || git commit -m "Add generated retail Power BI project files"
+          git push
