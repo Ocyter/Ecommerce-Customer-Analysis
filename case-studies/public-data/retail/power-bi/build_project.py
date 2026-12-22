@@ -168,7 +168,7 @@ measured = {
         "Net Sales": ("COALESCE(SUM(Retail[signed_total_gbp]), 0)", "£#,##0.00;-£#,##0.00;£0.00"),
         "Credit Rate": ("DIVIDE(-[Credits], [Positive Sales])", "0.00%"),
         "Invoice Lines": ("COALESCE(SUM(Retail[invoice_lines]), 0)", "#,##0"),
-        "Orders": ("COALESCE(SUM(Retail[orders]), 0)", "#,##0"),
+        "Order Count": ("COALESCE(SUM(Retail[orders]), 0)", "#,##0"),
         "Bridge Value": ('SWITCH(SELECTEDVALUE(Steps[step_name]), "Positive sales", [Positive Sales], '
                          '"Credits", [Credits], "Other adjustments", [Other Adjustments], BLANK())',
                          "£#,##0.00;-£#,##0.00;£0.00"),
@@ -183,7 +183,7 @@ measured = {
             'VAR ScaleText = "Credits £" & FORMAT(ABS([Credits]), "#,##0.00") & "; other adjustments £" '
             '& FORMAT(ABS([Other Adjustments]), "#,##0.00") & "."\n'
             'VAR QualityText = "Credit rate " & FORMAT([Credit Rate], "0.00%") & " on " & FORMAT([Invoice Lines], "#,##0") '
-            '& " lines and " & FORMAT([Orders], "#,##0") & " orders."\n'
+            '& " lines and " & FORMAT([Order Count], "#,##0") & " orders."\n'
             'RETURN SWITCH(SELECTEDVALUE(Notes[note_name]), "Bridge", BridgeText, "Scale", ScaleText, '
             '"Quality", QualityText, "")',
             None),
@@ -401,7 +401,7 @@ def build():
             "Last waterfall bar = net sales. *December 2011 stops on 9 December.")
     cards = [("kpi_positive", "Positive sales", "Positive Sales"), ("kpi_credits", "Credits", "Credits"),
              ("kpi_net", "Net sales", "Net Sales"), ("kpi_rate", "Credit rate", "Credit Rate"),
-             ("kpi_lines", "Invoice lines", "Invoice Lines"), ("kpi_orders", "Orders", "Orders")]
+             ("kpi_lines", "Invoice lines", "Invoice Lines"), ("kpi_orders", "Orders", "Order Count")]
     takeaway_widths = [("Notes.note_name", 74), ("Notes.Takeaway", 356)]
 
     for page_name in ("monthly", "country"):
@@ -428,11 +428,11 @@ def build():
     table("country", "country_detail", "Country detail", (20, 516, 1240, 348),
           [("Column", "Retail", "country"), ("Measure", "Retail", "Positive Sales"), ("Measure", "Retail", "Credits"),
            ("Measure", "Retail", "Net Sales"), ("Measure", "Retail", "Credit Rate"),
-           ("Measure", "Retail", "Invoice Lines"), ("Measure", "Retail", "Orders")],
+           ("Measure", "Retail", "Invoice Lines"), ("Measure", "Retail", "Order Count")],
           sort_measure="Net Sales",
           widths=[("Retail.country", 210), ("Retail.Positive Sales", 170), ("Retail.Credits", 150),
                   ("Retail.Net Sales", 170), ("Retail.Credit Rate", 120), ("Retail.Invoice Lines", 150),
-                  ("Retail.Orders", 110)])
+                  ("Retail.Order Count", 110)])
 
     # Ensure every visual binding resolves to an actual model field of the declared kind.
     model = json.loads((MODEL / "model.bim").read_text(encoding="utf-8"))["model"]

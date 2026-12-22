@@ -13,7 +13,7 @@ Credit Rate = DIVIDE(-[Credits], [Positive Sales])
 
 Invoice Lines = COALESCE(SUM(Retail[invoice_lines]), 0)
 
-Orders = COALESCE(SUM(Retail[orders]), 0)
+Order Count = COALESCE(SUM(Retail[orders]), 0)
 
 Bridge Value = SWITCH(SELECTEDVALUE(Steps[step_name]), "Positive sales", [Positive Sales], "Credits", [Credits], "Other adjustments", [Other Adjustments], BLANK())
 
@@ -24,5 +24,5 @@ VAR PosText = IF(ABS(Pos) >= 1000000, "£" & FORMAT(Pos / 1000000, "0.00") & "m"
 VAR NetText = IF(ABS(Net) >= 1000000, "£" & FORMAT(Net / 1000000, "0.00") & "m", "£" & FORMAT(Net, "#,##0"))
 VAR BridgeText = "Positive sales " & PosText & " fall to net sales " & NetText & "."
 VAR ScaleText = "Credits £" & FORMAT(ABS([Credits]), "#,##0.00") & "; other adjustments £" & FORMAT(ABS([Other Adjustments]), "#,##0.00") & "."
-VAR QualityText = "Credit rate " & FORMAT([Credit Rate], "0.00%") & " on " & FORMAT([Invoice Lines], "#,##0") & " lines and " & FORMAT([Orders], "#,##0") & " orders."
+VAR QualityText = "Credit rate " & FORMAT([Credit Rate], "0.00%") & " on " & FORMAT([Invoice Lines], "#,##0") & " lines and " & FORMAT([Order Count], "#,##0") & " orders."
 RETURN SWITCH(SELECTEDVALUE(Notes[note_name]), "Bridge", BridgeText, "Scale", ScaleText, "Quality", QualityText, "")
