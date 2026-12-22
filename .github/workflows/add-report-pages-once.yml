@@ -1,0 +1,38 @@
+name: Publish Power BI report pages (one time)
+
+on:
+  push:
+    paths:
+      - .github/workflows/add-report-pages-once.yml
+
+permissions:
+  contents: write
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch changed pages
+        run: |
+          set -euo pipefail
+          curl -fsSL -o case-studies/public-data/render.py https://paste.rs/X9Oc5
+          curl -fsSL -o case-studies/public-data/retail/index.html https://paste.rs/gM6PF
+          curl -fsSL -o case-studies/public-data/retail/power-bi/index.html https://paste.rs/5OWzj
+          curl -fsSL -o case-studies/public-data/studies.css "https://tmpfiles.org/dl/1797946287.c9b5a75bedd60028/wwAgkshb3A7B/studies.css"
+          curl -fsSL -o case-studies/public-data/retail/power-bi/README.md "https://tmpfiles.org/dl/1797946287.f3cbbab7246a2c17/weArkjhoYpPz/powerbi-readme.md"
+          sha256sum -c <<'EOF'
+          0f610d324cb07900d8a6b8f234ccfc845c129eaff796e415667e6e75c0d444b0  case-studies/public-data/render.py
+          14f1c9c9329f5576244d13e6259f213b6d4f965d01a104484e4b9ca317125f70  case-studies/public-data/retail/index.html
+          1b7bde21d61db3afc4803fee44bab9f9bd322a3eecd57b188d6fade5677adf9c  case-studies/public-data/retail/power-bi/index.html
+          70487db03cd74cc495955d7f2715c0664152d845263d938150996feece320247  case-studies/public-data/studies.css
+          6dd4691636e348bacabab218099a97942f9b2744cf167ebc05ae2a68fd997f70  case-studies/public-data/retail/power-bi/README.md
+          EOF
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add case-studies/public-data
+          git commit -m "Show the Power BI report and Desktop screenshots on the retail case study pages; record Desktop version 2.161.851.0"
+          git push
