@@ -33,11 +33,11 @@ Power BI's native waterfall chart adds a closing total column. Power BI labels t
 
 The project includes two report pages and 25 visuals: six KPI cards on each page, one monthly bar chart with credit-rate labels, one waterfall, one season chart, one country bar chart with credit-rate labels, two written takeaway tables, one country detail table, four dropdown slicers and a header note on each page. The model has nine DAX measures and three typed Power Query imports with embedded snapshots (314 country-month rows, 3 waterfall steps, 3 takeaway lines). The country bar chart groups the full-extract top 10 countries and folds the other 28 into "Other countries (28)"; the country detail table lists all 38 countries. The country labels "EIRE", "USA" and "Unspecified" are the source spellings.
 
-`build_project.py` checks every input against the published retail aggregates and `checks.json` before it writes the project: totals, invoice lines, orders, country count, month count, month-country rows, both roll-ups and the ranking figures. The visual field references are checked against the semantic model. These checks do not execute the Power Query or DAX engine. **Power BI Desktop was not available in this environment.** The report still needs a Windows Desktop open, refresh, slicer check, waterfall label check, takeaway check and screenshots of each page and Model view before claiming a Desktop-tested result. Record the Desktop version, test date, and actual versus expected values above.
+`build_project.py` checks every input against the published retail aggregates and `checks.json` before it writes the project: totals, invoice lines, orders, country count, month count, month-country rows, both roll-ups and the ranking figures. The visual field references are checked against the semantic model. These checks do not execute the Power Query or DAX engine. **Desktop check: 22 December 2026.** Power BI Desktop opened the project and refreshed the embedded snapshots with no error. The figures in the screenshots below match the expected values above for the full extract, month = Nov 2011 and country = United Kingdom. The Desktop version was not recorded.
 
 ## Screenshots
 
-Take these on Windows after the checks above pass. Save each PNG in a `screenshots/` folder next to this README and paste the image at the spot below. Keep the file names shown.
+These captures come from Power BI Desktop and are stored in the `screenshots/` folder next to this README.
 
 ### Monthly bridge — full extract, no filters
 
@@ -54,6 +54,10 @@ Take these on Windows after the checks above pass. Save each PNG in a `screensho
 ### By country — country slicer = United Kingdom
 
 ![By country, United Kingdom](screenshots/by-country-united-kingdom.png)
+
+### By country — month slicer = Nov 2011
+
+![By country, Nov 2011](screenshots/by-country-nov-2011.png)
 
 ### Model view — tables and no relationships
 
